@@ -124,3 +124,19 @@ if (copyEmailBtn && copyFeedback) {
     });
   });
 }
+
+const ribbonScene = document.getElementById("ribbonScene");
+if (ribbonScene && window.matchMedia("(hover: hover)").matches) {
+ribbonScene.addEventListener("mousemove", (e) => {
+const rect = ribbonScene.getBoundingClientRect();
+const x = (e.clientX - rect.left - rect.width / 2) / 35;
+const y = (e.clientY - rect.top - rect.height / 2) / 35;
+ribbonScene.style.setProperty("--ribbon-x", x + "px");
+ribbonScene.style.setProperty("--ribbon-y", y + "px");
+});
+ribbonScene.addEventListener("mouseleave", () => {
+ribbonScene.style.setProperty("--ribbon-x", "0px");
+ribbonScene.style.setProperty("--ribbon-y", "0px");
+});
+}
+
